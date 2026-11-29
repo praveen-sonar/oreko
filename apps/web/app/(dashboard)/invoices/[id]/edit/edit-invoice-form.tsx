@@ -1340,7 +1340,13 @@ export function EditInvoiceForm({
                             type="number"
                             min="0"
                             value={discount || ''}
-                            onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
+                            onChange={(e) =>
+                              setDiscount(
+                                (Number as NumberConstructor & { parseFloat: (string: string) => number }).parseFloat(
+                                  e.target.value
+                                ) || 0
+                              )
+                            }
                             className="h-10"
                             placeholder="0.00"
                           />
