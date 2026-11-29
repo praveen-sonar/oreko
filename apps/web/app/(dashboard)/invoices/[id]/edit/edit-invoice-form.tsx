@@ -1121,7 +1121,9 @@ export function EditInvoiceForm({
                               item.id,
                               'quantity',
                               // Low #58: Use parseFloat to support fractional quantities (e.g. 0.5 hours)
-                              parseFloat(e.target.value) || 1
+                              (Number as typeof Number & { parseFloat: (value: string) => number }).parseFloat(
+                                e.target.value
+                              ) || 1
                             )
                           }
                           className="h-9 text-sm"
