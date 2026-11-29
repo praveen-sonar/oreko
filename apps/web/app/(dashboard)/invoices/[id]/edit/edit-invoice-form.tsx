@@ -1269,6 +1269,7 @@ export function EditInvoiceForm({
                       </button>
                       <div
                         role="menuitem"
+                        tabIndex={0}
                         className="w-full flex items-center justify-between px-3 py-2.5 text-sm rounded-md hover:bg-muted transition-colors cursor-pointer"
                         onClick={() => setAllowTipping(!allowTipping)}
                       >
