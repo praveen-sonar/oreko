@@ -1371,7 +1371,13 @@ export function EditInvoiceForm({
                           type="number"
                           min="0"
                           value={depositAmount || ''}
-                          onChange={(e) => setDepositAmount(parseFloat(e.target.value) || 0)}
+                          onChange={(e) =>
+                            setDepositAmount(
+                              (Number as typeof Number & { parseFloat: (value: string) => number }).parseFloat(
+                                e.target.value
+                              ) || 0
+                            )
+                          }
                           className="h-10"
                           placeholder="0.00"
                         />
