@@ -49,7 +49,7 @@ export default function EditProjectPage({ params }: EditProjectPageProps) {
         setIsLoadingData(false);
       }
     }
-    loadData();
+    void loadData();
   }, [params]);
 
   const handleSubmit = async (data: { name: string; description?: string; clientId: string }) => {
