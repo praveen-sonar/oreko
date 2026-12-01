@@ -93,7 +93,7 @@ export default function EditQuoteBuilderPage() {
       }
     }
 
-    loadQuote();
+    void loadQuote();
   }, [quoteId, initDocument]);
 
   const sensors = useSensors(
